@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Document",
+      "description": "Top level user profile document containing preferences and security metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "vaultEnabled": { "type": "boolean" }
+      },
+      "required": ["userId"]
+    },
+    "entries": {
+      "title": "Journal Entry",
+      "description": "User journal or brainstorming session document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "isEncrypted": { "type": "boolean" },
+        "encryptedData": { "type": "string" },
+        "iv": { "type": "string" },
+        "salt": { "type": "string" },
+        "summary": { "type": "string" },
+        "sentiment": { "type": "string" },
+        "moodScore": { "type": "number" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "actionItems": { "type": "array", "items": { "type": "string" } },
+        "cognitiveReframes": { "type": "array", "items": { "type": "string" } },
+        "category": { "type": "string" },
+        "wordCount": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "createdAt"]
+    },
+    "summaries": {
+      "title": "AI Summary Log",
+      "description": "Detailed multi-turn AI generated synthesis and cognitive insights",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "entryId": { "type": "string" },
+        "summaryText": { "type": "string" },
+        "keyDecisions": { "type": "array", "items": { "type": "string" } },
+        "actionItems": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "entryId"]
+    },
+    "chats": {
+      "title": "Gemini Conversation Thread",
+      "description": "Multi-turn conversational brainstorming history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "entryId": { "type": "string" },
+        "title": { "type": "string" },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "userId"]
+    }
+  }
+}

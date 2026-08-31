@@ -1,0 +1,6 @@
+{
+  "name": "Personal Gemini Journal",
+  "description": "Enterprise-grade secure journaling, multi-turn AI brainstorming, zero-knowledge encryption, and automated cognitive summaries with Firebase & Gemini.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
